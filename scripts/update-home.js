@@ -55,9 +55,10 @@ function readDirTree(dirPath, relativePath = '', level = 0) {
 function updateHomeMd() {
     const treeStr = readDirTree(notesDir, '');
 
-    const content = `# 目录结构\n\n${treeStr}`;
+    const content = `${treeStr}`;
 
     fs.writeFileSync(homeFile, content, 'utf-8');
+
     console.log(`目录结构已写入到 ${homeFile}`);
 }
 
