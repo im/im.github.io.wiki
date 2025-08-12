@@ -2,7 +2,6 @@
 
 > 当你从外部粘贴或输入的文本中包含 `\n`（换行符）时，编辑器里并不会换行，而是把所有文字合并在同一行。
 
----
 
 ## 原因分析
 
@@ -17,7 +16,6 @@ Tiptap 基于 [ProseMirror](https://prosemirror.net) 构建，而 ProseMirror �
 
 因此，如果我们想让 `\n` 显示为换行，就必须把它转成 Tiptap 可识别的 **硬换行节点**。
 
----
 
 ## 解决方案：`HardBreak` + 自定义 `handlePaste`
 
@@ -38,7 +36,6 @@ const editor = new Editor({
 })
 ````
 
----
 
 ### 2. 接管 `handlePaste`，将 `\n` 转成 `hardBreak`
 
@@ -85,7 +82,6 @@ const PasteWithHardBreak = Extension.create({
 })
 ```
 
----
 
 ### 3. 注册扩展
 
@@ -101,7 +97,6 @@ const editor = new Editor({
 })
 ```
 
----
 
 ## 效果对比
 
@@ -123,7 +118,6 @@ World
   World
   ```
 
----
 
 ## 总结
 
