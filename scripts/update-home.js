@@ -44,7 +44,7 @@ function readDirTree(dirPath, relativePath = '', level = 0) {
         const filePath = path.posix.join(relativePath, file.name);
         const stat = fs.statSync(path.join(dirPath, file.name));
         const createdDate = formatDate(stat.mtime || stat.birthtime);
-        output += `${indent}- [${fileNameWithoutExt}](${wikiBaseUrl}/${encodeURIComponent(fileNameWithoutExt)}) (${createdDate})\n`;
+        output += `${indent}- [${fileNameWithoutExt}](${wikiBaseUrl}/${encodeURIComponent(fileNameWithoutExt)}) [${createdDate}]\n`;
     });
 
     return output;
