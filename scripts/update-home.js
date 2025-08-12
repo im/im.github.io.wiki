@@ -43,7 +43,7 @@ function readDirTree(dirPath, relativePath = '', level = 0) {
         const fileNameWithoutExt = file.name.replace(/\.md$/, '');
         const filePath = path.posix.join(relativePath, file.name);
         const stat = fs.statSync(path.join(dirPath, file.name));
-        const createdDate = formatDate(stat.birthtime);
+        const createdDate = formatDate(stat.mtime || stat.birthtime);
         output += `${indent}- [${fileNameWithoutExt}](${wikiBaseUrl}/${encodeURIComponent(fileNameWithoutExt)}) (${createdDate})\n`;
     });
 
