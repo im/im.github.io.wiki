@@ -152,5 +152,3 @@ ctx.drawImage(img, 0, 0, renderWidth, renderHeight);
 6. 高清导出可用 `ctx.scale()` 或直接改 Canvas 尺寸。
 
 这样，你就可以在前端将任何 SVG 元素转换成带背景色、支持缩放、不被截断的 PNG/JPEG **File 对象**啦 🎉
-
-```

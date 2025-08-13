@@ -195,5 +195,3 @@ mv folder1/ /path/to/destination/
 > man ls
 > man chmod
 > ```
-
-```
